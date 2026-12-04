@@ -1,15 +1,29 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Auto Thế Giới Nước</title>
-<style>body{font:16px system-ui,sans-serif;background:#0f1720;color:#e6edf3;display:grid;place-items:center;min-height:100vh;margin:0}
-a{color:#58a6ff}.b{text-align:center;padding:24px}</style></head>
-<body><div class="b"><p id="m">Đang mở web điều khiển…</p>
-<p><a id="l" href="https://small-thesaurus-proprietary-characterized.trycloudflare.com">https://small-thesaurus-proprietary-characterized.trycloudflare.com</a></p><p style="opacity:.6;font-size:13px">Cập nhật 12:21 04/12/2026</p></div>
+<style>html,body{margin:0;height:100%;background:#0f1720;color:#e6edf3;font:14px system-ui,sans-serif;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+#m{position:fixed;inset:0;display:grid;place-items:center;text-align:center}
+#o{position:fixed;right:6px;bottom:6px;z-index:9;font-size:12px;color:#8b949e;background:#0f1720cc;
+padding:3px 7px;border-radius:6px;text-decoration:none}</style></head>
+<body><div id="m">Đang mở web điều khiển…</div>
+<iframe id="f" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
+<a id="o" href="https://removal-hardware-downloading-ride.trycloudflare.com" target="_blank" rel="noopener" title="Mở thẳng link đường hầm (nếu trong khung không đăng nhập được)">↗</a>
 <script>
-// lấy link mới nhất (trang này có thể bị lưu đệm vài phút sau khi link đổi)
-fetch('https://api.github.com/repos/cdc-hp/ld-auto/contents/url.txt?t='+Date.now(),{headers:{Accept:'application/vnd.github.raw'}})
- .then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim(); go(t.startsWith('https://')?t:'https://small-thesaurus-proprietary-characterized.trycloudflare.com');})
- .catch(()=>go('https://small-thesaurus-proprietary-characterized.trycloudflare.com'));
-function go(u){document.getElementById('l').href=u;document.getElementById('l').textContent=u;location.replace(u);}
+// Link đường hầm đổi thì trang này tự lấy link mới (url.txt) và nạp lại khung, địa chỉ trên thanh trình duyệt giữ nguyên.
+var cur='';
+function load(){
+ fetch('https://api.github.com/repos/cdc-hp/ld-auto/contents/url.txt?t='+Date.now(),{headers:{Accept:'application/vnd.github.raw'},cache:'no-store'})
+  .then(function(r){return r.ok?r.text():'';}).then(function(t){set((t||'').trim());})
+  .catch(function(){set('');});
+}
+function set(u){
+ if(!u.startsWith('https://'))u=cur||'https://removal-hardware-downloading-ride.trycloudflare.com';
+ if(u===cur)return; cur=u;
+ document.getElementById('f').src=u; document.getElementById('o').href=u;
+ setTimeout(function(){document.getElementById('m').style.display='none';},1500);
+}
+load(); setInterval(load,120000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)load();});
 </script></body></html>
